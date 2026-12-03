@@ -65,6 +65,9 @@ Pronounce keeps these on your phone only:
 - how many scores you got and on which days you scored well, so that your phone asks you for a
   rating (App Store or Google Play) at a good moment, at most once every 120 days. Rating goes
   through Apple or Google; Pronounce sends nothing.
+- a technical log of recent sound events (for example when a recording started or failed). It
+  contains no recordings and no phrases, and stays on your phone until you share it yourself with
+  Settings → Share diagnostics.
 
 You can delete your saved attempts (with their recordings), history and hard words at any time in
 Settings → Clear history. Deleting the app removes everything. On Android, Pronounce's data is not
