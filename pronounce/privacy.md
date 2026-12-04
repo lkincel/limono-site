@@ -88,6 +88,11 @@ creates no user profile, and the app does not record the screen or your taps.
 Like any server on the internet, PostHog sees your IP address when the app connects. It derives only
 the country from it; the IP address itself is discarded by PostHog and not stored.
 
+When the app starts with statistics on, the PostHog library also downloads PostHog's settings for our
+project from eu-assets.i.posthog.com. This download sends nothing about you or your use of the app;
+like any connection, it shows your IP address to that server. With statistics switched off, Pronounce
+makes no connection to PostHog at all.
+
 Events go out in batches when there is an internet connection. Recording and scoring never wait for
 it: without the internet the app works the same, and events from that time may be lost.
 
