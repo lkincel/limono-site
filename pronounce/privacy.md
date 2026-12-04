@@ -3,17 +3,18 @@ title: Pronounce Gym privacy policy
 ---
 # Privacy policy
 
-Last updated: 3 December 2026
+Last updated: 4 December 2026
 
-Pronounce helps you practise English pronunciation. It works entirely on your phone, on iPhone and on Android.
+Pronounce helps you practise English pronunciation. It works on your phone, on iPhone and on Android.
 
-## No data collection
+## In short
 
-Pronounce does not collect, send or sell any data. It has no accounts, no analytics, no advertising
-and no tracking. The app makes no network connections. On iPhone, everything it needs, including the
-speech models, is part of the app. On Android, Google Play delivers the speech models as part of
-installing the app, sometimes just after the app itself; Pronounce only waits for them and does not
-connect to the internet (the Android app does not have the internet permission).
+- Your recordings, what you type and your progress never leave your phone.
+- Pronounce has no accounts, no ads and no tracking. Practising works fully offline: recording,
+  scoring and the reference voice all run on your phone.
+- The app sends anonymous usage statistics and crash reports through PostHog, to servers in the
+  European Union. They carry no identifier and nothing you said, typed or scored. You can switch
+  them off in Settings ("Anonymous statistics").
 
 ## Your recordings
 
@@ -52,12 +53,63 @@ connect to the internet (the Android app does not have the internet permission).
 - The reference pronunciation is spoken on your phone, by the natural voice that comes with the app
   or by your phone's built-in voices (iOS voices, or on Android the text-to-speech voices installed
   on the phone; Pronounce uses only voices that work offline).
+- On iPhone, the speech models are part of the app. On Android, Google Play delivers them as part of
+  installing the app, sometimes just after the app itself; Pronounce only waits for them.
+
+## Anonymous statistics and crash reports: PostHog
+
+To see how much the app is used and where it breaks, Pronounce sends short, anonymous events to
+the PostHog service (PostHog Inc.). The data goes to PostHog's servers in the European Union
+(PostHog Cloud EU). PostHog acts as a processor on our instructions, under PostHog's data
+processing agreement (DPA). The PostHog library in the app is the only part of Pronounce that
+connects to the internet; the app's own code makes no network connections.
+
+The app sends only these events:
+
+| Event | What it carries |
+|---|---|
+| App opened | nothing more; once per launch |
+| Attempt scored | where you recorded it: Practice, Hard words or a practice session |
+| Attempt failed | the step that failed (microphone access, recording or scoring) and a fixed kind of error, for example "too quiet" or "microphone did not start" |
+| Daily limit reached | nothing more |
+| Error report | when an error happens in the app's code: the error type (for example TypeError) and the places in the app's code that led to it; never the error's message |
+
+Every event also carries: the app's name, the app version, the system (iOS or Android) and its major
+version number (for example 26), the name and version of the PostHog library and a random number for
+the current launch. That number exists only in memory and is new at every launch, so it cannot link
+your use of the app across days.
+
+What the app never sends: your recordings, the phrases and words you type or practise, sounds,
+scores or percentages, your hard words, history or saved attempts, your progress, your settings or
+voice names, any device, advertising or account identifier, your phone model or name, time zone,
+regional settings or screen size. It saves no identifier on your phone for the statistics. PostHog
+creates no user profile, and the app does not record the screen or your taps.
+
+Like any server on the internet, PostHog sees your IP address when the app connects. It derives only
+the country from it; the IP address itself is discarded by PostHog and not stored.
+
+Events go out in batches when there is an internet connection. Recording and scoring never wait for
+it: without the internet the app works the same, and events from that time may be lost.
+
+When an error closes the app, its type and the places in the code that led to it (no message, no
+identifier) stay on your phone until the next start, when the app sends them and deletes them. If
+the statistics are off, it deletes them without sending.
+
+How to switch it off: Settings → "Anonymous statistics". Once off, the app sends nothing, crash
+reports included, from that moment. The statistics are on by default, and your choice is saved in
+the app's settings on your phone.
+
+The legal basis is our legitimate interest in improving the app and fixing errors (Art. 6(1)(f)
+GDPR). You can object at any time by switching the statistics off. We keep the events at PostHog for
+at most one year. We cannot tie the statistics to a person, so we cannot find or delete them on
+request. PostHog's own rules: posthog.com/privacy.
 
 ## What is stored on your phone
 
 Pronounce keeps these on your phone only:
 
-- your settings (automatic stop, Save attempts, theme, reference voice);
+- your settings (automatic stop, Save attempts, anonymous statistics on or off, theme, reference
+  voice);
 - your saved attempts (recordings, texts and scores), only if you turned on "Save attempts". Texts
   and scores practised with earlier versions of the app (no audio) are kept with them;
 - your hard words and saved phrases;
@@ -68,6 +120,8 @@ Pronounce keeps these on your phone only:
 - a technical log of recent sound events (for example when a recording started or failed). It
   contains no recordings and no phrases, and stays on your phone until you share it yourself with
   Settings → Share diagnostics.
+- only after an error closed the app: the error's type and the places in the code that led to it
+  (no message), until the next start sends it or, with the statistics off, deletes it.
 
 You can delete your saved attempts (with their recordings), history and hard words at any time in
 Settings → Clear history. Deleting the app removes everything. On Android, Pronounce's data is not
@@ -82,7 +136,9 @@ goes straight to the app through Android, and is not stored.
 
 ## Children
 
-Pronounce collects no data from anyone, including children.
+Pronounce is not directed at children under 13, and we do not knowingly collect children's data.
+The anonymous statistics carry nothing that identifies anyone, whatever their age, and can be
+switched off in Settings.
 
 ## Changes and contact
 
