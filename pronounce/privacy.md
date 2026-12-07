@@ -3,7 +3,7 @@ title: Pronounce Gym privacy policy
 ---
 # Privacy policy
 
-Last updated: 4 December 2026
+Last updated: 7 December 2026
 
 Pronounce helps you practise English pronunciation. It works on your phone, on iPhone and on Android.
 
@@ -54,7 +54,9 @@ Pronounce helps you practise English pronunciation. It works on your phone, on i
   or by your phone's built-in voices (iOS voices, or on Android the text-to-speech voices installed
   on the phone; Pronounce uses only voices that work offline).
 - On iPhone, the speech models are part of the app. On Android, Google Play delivers them as part of
-  installing the app, sometimes just after the app itself; Pronounce only waits for them.
+  installing the app, sometimes just after the app itself; Pronounce only waits for them. When Google
+  Play delivers them inside the app's own files, Pronounce copies them once into its private storage
+  on your phone.
 
 ## Anonymous statistics and crash reports: PostHog
 
@@ -72,6 +74,8 @@ The app sends only these events:
 | Attempt scored | where you recorded it: Practice, Hard words or a practice session |
 | Attempt failed | the step that failed (microphone access, recording or scoring) and a fixed kind of error, for example "too quiet" or "microphone did not start" |
 | Daily limit reached | nothing more |
+| Speech models failed (Android) | a fixed kind of problem (for example "download failed" or "not enough storage") and how Google Play delivered the models; no sizes, no file names |
+| Speech models prepared (Android) | nothing more; once, after the app copied the speech models Google Play delivered inside the app |
 | Error report | when an error happens in the app's code: the error type (for example TypeError) and the places in the app's code that led to it; never the error's message |
 
 Every event also carries: the app's name, the app version, the system (iOS or Android) and its major
@@ -122,9 +126,9 @@ Pronounce keeps these on your phone only:
 - how many scores you got and on which days you scored well, so that your phone asks you for a
   rating (App Store or Google Play) at a good moment, at most once every 120 days. Rating goes
   through Apple or Google; Pronounce sends nothing.
-- a technical log of recent sound events (for example when a recording started or failed). It
-  contains no recordings and no phrases, and stays on your phone until you share it yourself with
-  Settings → Share diagnostics.
+- a technical log of recent sound events (for example when a recording started or failed) and, on
+  Android, of the speech models' download. It contains no recordings and no phrases, and stays on
+  your phone until you share it yourself with Settings → Share diagnostics.
 - only after an error closed the app: the error's type and the places in the code that led to it
   (no message), until the next start sends it or, with the statistics off, deletes it.
 
