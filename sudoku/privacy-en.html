@@ -57,16 +57,18 @@ footer a{color:var(--muted)}
 <h2>Data saved on your device</h2>
 <p>The app saves on your phone (in the app's own device storage, AsyncStorage) only what the game needs:</p>
 <ul>
-<li>the state of daily boards you started: digits and notes you entered, the undo history, the selected cell, play time, number of pauses, whether a hint was used and whether the board is won (key <code>msu:game:sudoku-v1:&lt;day&gt;:&lt;level&gt;</code>). Board states of past days stay on your phone until you remove the app;</li>
-<li>the set of boards for the current day, so it does not have to compute it again: only the starting digits of each board (<code>msu:dailyset:sudoku-v1:&lt;day&gt;</code>). The app deletes entries of other days;</li>
+<li>the state of daily boards you started: digits and notes you entered, the undo history, the selected cell, play time, number of pauses, whether a hint was used and whether the board is won (key <code>msu:game:sudoku-v2:&lt;day&gt;:&lt;level&gt;</code>). Board states of past days stay on your phone until you remove the app;</li>
+<li>the set of boards for the current day, so it does not have to compute it again: only the starting digits of each board (<code>msu:dailyset:sudoku-v2:&lt;day&gt;</code>). The app deletes entries of other days;</li>
+<li>the day and level of unfinished boards dismissed from the list (<code>msu:dismissed:v1</code>). The app deletes entries older than 7 days;</li>
 <li>your streak, your longest streak and the times of boards you won on each day (<code>msu:stats:v1</code>);</li>
-<li>settings: theme (light, dark or system), vibration, anonymous statistics (on or off) and a flag that you already confirmed filling notes (<code>msu:prefs:v1</code>);</li>
+<li>settings: theme (light, dark or system), vibration, anonymous statistics (on or off), voice input (on or off) and a flag that you already confirmed filling notes (<code>msu:prefs:v1</code>);</li>
 <li>a queue of scores that could not be sent to the leaderboard yet (for example while offline): the leaderboard identifier, the time, the day and the level of the board (<code>msu:lbqueue:v1</code>). An entry is removed once the platform accepts the score or rejects it. It waits only when sending failed for a reason that may pass (for example no network);</li>
+<li>on Android, a flag that you have already used the leaderboard: you won a board without a hint or opened the daily ranking (<code>msu:lbactive:v1</code>);</li>
 <li>in versions with statistics, and only after the app crashed: a description of the error that closed it (<code>msu:telemetry:pending-crash:v1</code>), to be sent at the next start. The PostHog section describes it.</li>
 </ul>
 <p>A board's state also holds a flag that its start was already counted in the statistics (so a resumed game is not counted twice). Apart from the error description, this data never leaves your phone. We cannot see it. You delete it by uninstalling the app or clearing its data in the system settings. The app language follows your phone settings; it is sent only as part of the anonymous statistics (Polish or English).</p>
 <h2>Leaderboard: Game Center and Google Play Games</h2>
-<p>The daily leaderboard runs on the platform's service: Game Center on iPhone and Google Play Games on Android. The app tries to sign you in silently at start. If you have no account or decline to sign in, you keep playing without the leaderboard.</p>
+<p>The daily leaderboard runs on the platform's service: Game Center on iPhone and Google Play Games on Android. On iOS the app tries to sign you in silently at start. On Android it does so only after you first win a board without a hint or open the daily ranking, and at each start after that. If you have no account or decline to sign in, you keep playing without the leaderboard.</p>
 <p>While you are signed in, the app:</p>
 <ul>
 <li>sends your winning time on a daily board (active play time, in milliseconds) to the leaderboard of that level: Easy, Medium, Hard, Expert or Mini 6×6. Only wins without hints are sent. The first hint on a board takes it out of the ranking (the app warns you before it shows the hint);</li>
@@ -98,12 +100,16 @@ footer a{color:var(--muted)}
 <p>When an error closes the app, its description (type, message and stack trace, with no identifier) stays in your device storage under the key <code>msu:telemetry:pending-crash:v1</code>. At the next start the app sends it and deletes it. If the statistics are off, it deletes it without sending.</p>
 <p>How to turn it off: Settings → &quot;Anonymous statistics&quot;. Once off, the app sends nothing, crash reports included. The statistics are on by default, and your choice is saved in the app's settings on your phone.</p>
 <p>The legal basis is our legitimate interest in improving the game and fixing errors (Art. 6(1)(f) GDPR). You can object at any time by switching the statistics off. We keep the events at PostHog for at most one year. PostHog's rules: <a href="https://posthog.com/privacy">PostHog Privacy Policy</a>.</p>
+<h2>Microphone (voice input)</h2>
+<p>“Voice input” is off by default. When you switch it on in Settings, the app asks for access to the microphone and listens only on the game screen, to recognise the digit you say. Recognition runs locally, on your phone: the sound is never sent anywhere or saved, and the app does not keep the recognised words either. With anonymous statistics on, we only send that the feature was switched on or off and, at the end of a board, how many digits were entered by voice and how many attempts were not recognised. You can withdraw microphone access in the system settings.</p>
 <h2>What the app does not do</h2>
 <ul>
 <li>It shows no ads and contains no advertising SDK.</li>
 <li>It collects no data that identifies you. Statistics and crash reports are anonymous, and you switch them off in Settings.</li>
 <li>It does not track you across apps and websites. It does not use the advertising identifier.</li>
-<li>It does not ask for your location, contacts, photos, microphone or camera.</li>
+<li>It does not ask for your location, contacts, photos or camera.</li>
+<li>It asks for the microphone only when you switch voice input on (see above).</li>
+<li>It does not record or send any sound.</li>
 <li>It has no accounts and no server of its own.</li>
 <li>It has no in-app purchases and does not connect to any payment service.</li>
 </ul>

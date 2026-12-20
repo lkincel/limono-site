@@ -57,16 +57,18 @@ footer a{color:var(--muted)}
 <h2>Dane zapisane w pamięci urządzenia</h2>
 <p>Aplikacja zapisuje na telefonie (w pamięci aplikacji, AsyncStorage) tylko to, czego potrzebuje do gry:</p>
 <ul>
-<li>stan rozpoczętych plansz dnia: wpisane cyfry i notatki, historię ruchów do cofania, zaznaczoną komórkę, czas gry, liczbę pauz, informację o użytej podpowiedzi i o tym, czy plansza jest wygrana (klucz <code>msu:game:sudoku-v1:&lt;dzień&gt;:&lt;poziom&gt;</code>). Stany plansz z dni, które minęły, zostają na telefonie, dopóki nie usuniesz aplikacji;</li>
-<li>zestaw plansz na bieżący dzień, żeby nie liczyć go od nowa: tylko początkowe cyfry planszy (<code>msu:dailyset:sudoku-v1:&lt;dzień&gt;</code>). Wpisy z innych dni aplikacja usuwa;</li>
+<li>stan rozpoczętych plansz dnia: wpisane cyfry i notatki, historię ruchów do cofania, zaznaczoną komórkę, czas gry, liczbę pauz, informację o użytej podpowiedzi i o tym, czy plansza jest wygrana (klucz <code>msu:game:sudoku-v2:&lt;dzień&gt;:&lt;poziom&gt;</code>). Stany plansz z dni, które minęły, zostają na telefonie, dopóki nie usuniesz aplikacji;</li>
+<li>zestaw plansz na bieżący dzień, żeby nie liczyć go od nowa: tylko początkowe cyfry planszy (<code>msu:dailyset:sudoku-v2:&lt;dzień&gt;</code>). Wpisy z innych dni aplikacja usuwa;</li>
+<li>dzień i poziom niedokończonych plansz odrzuconych z listy (<code>msu:dismissed:v1</code>). Wpisy starsze niż 7 dni aplikacja usuwa;</li>
 <li>serię dni, najdłuższą serię i czasy wygranych plansz z każdego dnia (<code>msu:stats:v1</code>);</li>
-<li>ustawienia: motyw (jasny, ciemny albo systemowy), wibracje, anonimowe statystyki (włączone albo wyłączone) i informację, że potwierdzasz już wypełnianie notatek (<code>msu:prefs:v1</code>);</li>
+<li>ustawienia: motyw (jasny, ciemny albo systemowy), wibracje, anonimowe statystyki (włączone albo wyłączone), wprowadzanie głosem (włączone albo wyłączone) i informację, że potwierdzasz już wypełnianie notatek (<code>msu:prefs:v1</code>);</li>
 <li>kolejkę wyników, których nie udało się jeszcze wysłać do rankingu (na przykład bez internetu), czyli identyfikator tabeli, czas, dzień i poziom planszy (<code>msu:lbqueue:v1</code>). Wpis znika, gdy platforma przyjmie wynik albo go odrzuci. Czeka tylko wtedy, gdy wysyłka nie udała się z przyczyny, która może minąć (na przykład brak sieci);</li>
+<li>na Androidzie informację, że ranking był już użyty: wygrana plansza bez podpowiedzi albo otwarty ranking dnia (<code>msu:lbactive:v1</code>);</li>
 <li>w wersjach ze statystykami, tylko po awarii aplikacji: opis błędu, który ją zamknął (<code>msu:telemetry:pending-crash:v1</code>), do wysłania przy następnym uruchomieniu. Opisuje go sekcja o PostHog.</li>
 </ul>
 <p>W stanie planszy jest też znacznik, że jej rozpoczęcie zostało już policzone w statystykach (żeby wznowiona gra nie liczyła się drugi raz). Poza opisem błędu te dane nie opuszczają telefonu. My ich nie widzimy. Usuniesz je, odinstalowując aplikację albo czyszcząc jej dane w ustawieniach systemu. Język aplikacji wynika z ustawień telefonu; wysyłany jest tylko jako część anonimowych statystyk (polski albo angielski).</p>
 <h2>Ranking: Game Center i Google Play Games</h2>
-<p>Ranking dnia działa przez usługę platformy: Game Center na iPhonie i Google Play Games na Androidzie. Aplikacja próbuje zalogować Cię po cichu przy starcie. Jeśli nie masz konta albo odmówisz logowania, grasz dalej bez rankingu.</p>
+<p>Ranking dnia działa przez usługę platformy: Game Center na iPhonie i Google Play Games na Androidzie. Na iOS aplikacja próbuje zalogować Cię po cichu przy starcie. Na Androidzie robi to dopiero po pierwszej wygranej bez podpowiedzi albo po otwarciu rankingu dnia, a potem przy każdym starcie. Jeśli nie masz konta albo odmówisz logowania, grasz dalej bez rankingu.</p>
 <p>Gdy jesteś zalogowany, aplikacja:</p>
 <ul>
 <li>wysyła czas wygranej planszy dnia (czas aktywnej gry, w milisekundach) do tabeli wyników tego poziomu: Łatwy, Średni, Trudny, Ekspercki albo Mini 6×6. Wysyłane są tylko wygrane bez podpowiedzi. Pierwsza podpowiedź na planszy wyklucza ją z rankingu (aplikacja ostrzega o tym przed jej pokazaniem);</li>
@@ -98,12 +100,16 @@ footer a{color:var(--muted)}
 <p>Gdy błąd zamknie aplikację, jego opis (typ, komunikat i ślad stosu, bez żadnego identyfikatora) zostaje w pamięci urządzenia pod kluczem <code>msu:telemetry:pending-crash:v1</code>. Przy następnym uruchomieniu aplikacja go wysyła i usuwa. Jeśli statystyki są wyłączone, usuwa go bez wysyłania.</p>
 <p>Jak wyłączyć: Ustawienia → „Anonimowe statystyki”. Po wyłączeniu aplikacja nie wysyła nic, także raportów błędów. Statystyki są domyślnie włączone, a Twój wybór zapisuje się w ustawieniach aplikacji na telefonie.</p>
 <p>Podstawą jest nasz prawnie uzasadniony interes: poprawianie gry i naprawianie błędów (art. 6 ust. 1 lit. f RODO). W każdej chwili możesz się sprzeciwić, wyłączając statystyki. Zdarzenia przechowujemy w PostHog najwyżej rok. Zasady PostHog: <a href="https://posthog.com/privacy">Polityka prywatności PostHog</a>.</p>
+<h2>Mikrofon (wprowadzanie głosem)</h2>
+<p>„Wprowadzanie głosem” jest domyślnie wyłączone. Gdy je włączysz w ustawieniach, aplikacja poprosi o dostęp do mikrofonu i słucha tylko na ekranie gry, żeby rozpoznać wypowiedzianą cyfrę. Rozpoznawanie działa lokalnie, na telefonie: dźwięk nie jest nigdzie wysyłany ani zapisywany, a aplikacja nie przechowuje też rozpoznanych słów. Gdy włączone są anonimowe statystyki, wysyłamy tylko informację, że funkcję włączono albo wyłączono, oraz na koniec planszy liczbę cyfr wpisanych głosem i nierozpoznanych prób. Dostęp do mikrofonu cofniesz w ustawieniach systemu.</p>
 <h2>Czego aplikacja nie robi</h2>
 <ul>
 <li>Nie wyświetla reklam i nie zawiera SDK reklamowych.</li>
 <li>Nie zbiera danych, po których można Cię rozpoznać. Statystyki i raporty błędów są anonimowe i wyłączasz je w ustawieniach.</li>
 <li>Nie śledzi Cię między aplikacjami i stronami. Nie używa identyfikatora reklamowego.</li>
-<li>Nie prosi o lokalizację, kontakty, zdjęcia, mikrofon ani aparat.</li>
+<li>Nie prosi o lokalizację, kontakty, zdjęcia ani aparat.</li>
+<li>O dostęp do mikrofonu pyta tylko po włączeniu wprowadzania głosem (sekcja wyżej).</li>
+<li>Nie nagrywa i nie wysyła dźwięku.</li>
 <li>Nie ma własnych kont ani własnego serwera.</li>
 <li>Nie ma zakupów w aplikacji i nie łączy się z żadną usługą płatności.</li>
 </ul>
