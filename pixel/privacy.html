@@ -57,9 +57,9 @@ footer a{color:var(--muted)}
 <h2>Dane zapisane na urządzeniu</h2>
 <p>Aplikacja zapisuje na telefonie (we własnej pamięci urządzenia, AsyncStorage) tylko to, czego potrzebuje. W nawiasach są nazwy, pod którymi leżą te dane:</p>
 <ul>
-<li>stan plansz dnia, które zaczęłaś lub zacząłeś: zamalowane kratki, historię ruchów, czas gry, liczbę pauz oraz informacje, czy plansza jest rozwiązana, czy użyto podpowiedzi, czy wynik poszedł do rankingu i czy rozpoczęcie planszy trafiło już do statystyk (<code>px:game:px-v1:…</code>);</li>
+<li>stan plansz dnia, które zaczęłaś lub zacząłeś: zamalowane kratki, historię ruchów, czas gry, liczbę pauz oraz informacje, czy plansza jest rozwiązana, czy użyto podpowiedzi, czy wynik poszedł do rankingu i czy rozpoczęcie planszy trafiło już do statystyk (<code>px:game:px-v2:…</code>);</li>
 <li>które niedokończone plansze zdjęłaś lub zdjąłeś z listy „Niedokończone”: tylko dzień i numer planszy; wpisy starsze niż 7 dni aplikacja usuwa (<code>px:dismissed:v1</code>);</li>
-<li>zestaw plansz na dziś, żeby nie wybierać go ponownie; wpisy z innych dni aplikacja usuwa (<code>px:dailyset:px-v1:…</code>);</li>
+<li>zestaw plansz na dziś, żeby nie wybierać go ponownie; wpisy z innych dni aplikacja usuwa (<code>px:dailyset:px-v2:…</code>);</li>
 <li>serię dni, najdłuższą serię, datę ostatniej wygranej, liczbę wygranych i najlepsze czasy na każdej z sześciu plansz (<code>px:stats:v1</code>);</li>
 <li>ustawienia: motyw (jasny, ciemny albo systemowy), wibracje i anonimowe statystyki (włączone albo wyłączone) oraz informację, że samouczek został już obejrzany lub pominięty (<code>px:prefs:v1</code>);</li>
 <li>kolejkę wyników, których nie udało się jeszcze wysłać do rankingu, na przykład bez internetu (<code>px:lbqueue:v1</code>). Wpis zawiera tylko identyfikator tabeli, dzień, numer planszy i czas. Znika po wysłaniu albo gdy usługa odrzuci go na stałe. Aplikacja próbuje ponownie przy następnym uruchomieniu;</li>
