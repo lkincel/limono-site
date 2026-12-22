@@ -65,6 +65,7 @@ footer a{color:var(--muted)}
 <li>the state of daily boards you started (<code>zz:game:zz-v1:…</code>): the path you drew and your moves, play time, number of pauses, whether you used a hint, whether the board is won, whether its score has already been handed over to the leaderboard and whether its start has already been counted in the anonymous statistics;</li>
 <li>the set of seven boards for today (<code>zz:dailyset:zz-v1:…</code>), picked from the boards that come with the app (sets from earlier days are deleted by the app);</li>
 <li>game results (<code>zz:stats:v1</code>): your streak, your longest streak, the date of your last win, the number of boards you won and your best time on each of the seven boards;</li>
+<li>boards of the last 7 days that you remove from the unfinished list (<code>zz:dismissed:v1</code>): only the day and the board number. The app deletes older entries;</li>
 <li>settings (<code>zz:prefs:v1</code>): theme (light, dark or system), vibration and anonymous statistics (on or off), and whether you have already finished or skipped the tutorial;</li>
 <li>a queue of scores that could not be sent to the leaderboard yet (<code>zz:lbqueue:v1</code>), for example while offline. An entry holds only the leaderboard identifier, the time, the day and the board number. It is removed once sent, or when the platform rejects the score for good;</li>
 <li>only after the app crashed: a description of the error that closed it (<code>zz:telemetry:pending-crash:v1</code>), to be sent at the next start. The PostHog section describes it.</li>

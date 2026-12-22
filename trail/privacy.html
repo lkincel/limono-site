@@ -65,6 +65,7 @@ footer a{color:var(--muted)}
 <li>stan rozpoczętych plansz dnia (<code>zz:game:zz-v1:…</code>): narysowana ścieżka i historia ruchów, czas gry, liczba pauz, informacja, czy użyłeś podpowiedzi, czy plansza jest wygrana, czy jej wynik został już przekazany do rankingu i czy jej rozpoczęcie zostało już policzone w anonimowych statystykach;</li>
 <li>zestaw siedmiu plansz na dziś (<code>zz:dailyset:zz-v1:…</code>), wybranych spośród plansz zapakowanych w aplikację (zestawy z poprzednich dni aplikacja usuwa);</li>
 <li>wyniki gry (<code>zz:stats:v1</code>): serię dni, najdłuższą serię, datę ostatniej wygranej, liczbę wygranych plansz i najlepszy czas każdej z siedmiu plansz;</li>
+<li>plansze z ostatnich 7 dni, które usuniesz z listy niedokończonych (<code>zz:dismissed:v1</code>): tylko dzień i numer planszy. Starsze wpisy aplikacja usuwa;</li>
 <li>ustawienia (<code>zz:prefs:v1</code>): motyw (jasny, ciemny albo systemowy), wibracje i anonimowe statystyki (włączone albo wyłączone) oraz informację, czy samouczek został już ukończony albo pominięty;</li>
 <li>kolejkę wyników, których nie udało się jeszcze wysłać do rankingu (<code>zz:lbqueue:v1</code>), na przykład bez internetu. Wpis zawiera tylko identyfikator tabeli wyników, czas, dzień i numer planszy. Znika po wysłaniu albo wtedy, gdy platforma trwale odrzuci wynik;</li>
 <li>tylko po awarii aplikacji: opis błędu, który ją zamknął (<code>zz:telemetry:pending-crash:v1</code>), do wysłania przy następnym uruchomieniu. Opisuje go sekcja o PostHog.</li>
