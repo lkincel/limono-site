@@ -58,6 +58,7 @@ footer a{color:var(--muted)}
 <p>The app saves on your phone (in the app's own device storage, AsyncStorage) only what it needs. The names the data is stored under are in brackets:</p>
 <ul>
 <li>the state of daily boards you started: the cells you filled, move history, play time, number of pauses, and whether the board is solved, a hint was used, the score went to the leaderboard and the start of the board was already counted in the statistics (<code>px:game:px-v1:…</code>);</li>
+<li>which unfinished boards you took off the &quot;Unfinished&quot; list: only the day and the board number; entries older than 7 days are deleted (<code>px:dismissed:v1</code>);</li>
 <li>the set of boards for today, so it does not have to pick them again; entries for other days are deleted (<code>px:dailyset:px-v1:…</code>);</li>
 <li>your streak, best streak, the date of your last win, your number of wins and your best time on each of the six boards (<code>px:stats:v1</code>);</li>
 <li>settings: theme (light, dark or system), vibration and anonymous statistics (on or off), and whether the tutorial was already finished or skipped (<code>px:prefs:v1</code>);</li>
