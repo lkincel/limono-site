@@ -59,7 +59,8 @@ footer a{color:var(--muted)}
 <p>The app saves on your phone (in the app's own device storage, AsyncStorage) only what the game needs:</p>
 <ul>
 <li>the state of daily boards you started (<code>kk:game:…</code>): crowns and dots you placed, play time, number of pauses, whether you used a hint, whether grey dots or live mistake highlighting were on, and whether the start of the board was already counted in the statistics;</li>
-<li>the set of boards for today and tomorrow (<code>kk:dailyset:…</code>), so it does not have to compute them again;</li>
+<li>the sets of boards for today, tomorrow and the previous 7 days (<code>kk:dailyset:…</code>), so it does not have to compute them again;</li>
+<li>unfinished boards you removed from the list on the start screen (<code>kk:dismissed:v1</code>): the day and the board number. The app deletes entries older than 7 days;</li>
 <li>your streak and the date of your last win (<code>kk:stats:v1</code>);</li>
 <li>settings (<code>kk:prefs:v1</code>): marker (crown or fruit), hand, input mode, grey dots, mistake highlighting, haptics, theme, anonymous statistics (on or off), and whether you have finished or skipped the tutorial;</li>
 <li>your best times won without hints and with live mistake highlighting off (<code>kk:gs-best:v1</code>), and the board you opened last (<code>kk:last-board:v1</code>), for the leaderboard screen;</li>

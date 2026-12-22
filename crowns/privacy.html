@@ -59,7 +59,8 @@ footer a{color:var(--muted)}
 <p>Aplikacja zapisuje na telefonie (w pamięci aplikacji, AsyncStorage) tylko to, czego potrzebuje do gry:</p>
 <ul>
 <li>stan rozpoczętych plansz dnia (<code>kk:game:…</code>): postawione korony i kropki, czas gry, liczbę pauz, czy była użyta podpowiedź, czy były włączone szare kropki albo podświetlanie błędów na żywo i czy rozpoczęcie planszy zostało już policzone w statystykach;</li>
-<li>zestaw plansz na dziś i jutro (<code>kk:dailyset:…</code>), żeby nie liczyć ich od nowa;</li>
+<li>zestawy plansz na dziś, na jutro i z 7 poprzednich dni (<code>kk:dailyset:…</code>), żeby nie liczyć ich od nowa;</li>
+<li>niedokończone plansze usunięte z listy na ekranie startowym (<code>kk:dismissed:v1</code>): dzień i numer planszy. Wpisy starsze niż 7 dni aplikacja usuwa;</li>
 <li>serię dni i datę ostatniej wygranej (<code>kk:stats:v1</code>);</li>
 <li>ustawienia (<code>kk:prefs:v1</code>): znacznik (korona albo owoc), ręka, sposób sterowania, szare kropki, podświetlanie błędów, wibracje, motyw, anonimowe statystyki (włączone albo wyłączone) i to, czy samouczek został ukończony albo pominięty;</li>
 <li>najlepsze czasy wygranych bez podpowiedzi i z wyłączonym podświetlaniem błędów na żywo (<code>kk:gs-best:v1</code>) i ostatnio otwartą planszę (<code>kk:last-board:v1</code>), do ekranu rankingu;</li>
