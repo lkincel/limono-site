@@ -11,4 +11,6 @@ Small, calm apps that work on your phone.
 - **[Morning Trail](trail/index-en.html)**: a calm daily path puzzle. [Privacy policy](trail/privacy-en.html) · [Support](trail/support-en.html) · [Polski](trail/)
 - **[Morning Pixel Logic](pixel/index-en.html)**: a calm daily picture logic puzzle. [Privacy policy](pixel/privacy-en.html) · [Support](pixel/support-en.html) · [Polski](pixel/)
 
+[Terms of Service](terms.html) · [Regulamin](terms-pl.html)
+
 Contact: [lukasz@kincel.pl](mailto:lukasz@kincel.pl)
