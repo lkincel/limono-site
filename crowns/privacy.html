@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Polityka prywatności Morning Crowns · Morning Crowns</title>
+<link rel="alternate" hreflang="en" href="privacy-en.html">
+<style>
+:root{--bg:#F6F5F2;--surface:#FFFFFF;--surface2:#F0EEE8;--text:#1A1917;--muted:#6B6862;--accent:#C93A22;--onAccent:#FFFFFF;--accentSoft:#FFEEE8;--line:rgba(26,25,23,.09);color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#141412;--surface:#1E1D1B;--surface2:#2A2926;--text:#F2F1EE;--muted:#A3A09A;--accent:#FF7A5C;--onAccent:#141412;--accentSoft:#4A2620;--line:rgba(255,255,255,.09);}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:20px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em;color:var(--text);text-decoration:none;margin-right:auto}
+.crown{width:26px;height:25px;color:var(--accent)}
+nav{display:flex;gap:16px;font-weight:600}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover,nav a[aria-current]{color:var(--text)}
+main{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:8px 24px 24px;margin-bottom:24px}
+h1{font-size:30px;line-height:1.2;letter-spacing:-.02em;font-weight:800;margin:24px 0 12px}
+h2{font-size:21px;font-weight:800;margin:32px 0 8px}
+h3{font-size:17px;font-weight:700;margin:24px 0 4px}
+a{color:var(--accent)}
+code{background:var(--accentSoft);border-radius:6px;padding:1px 6px;font-size:.9em}
+ul,ol{padding-left:22px}
+li{margin:4px 0}
+footer{color:var(--muted);font-size:14px;padding:0 0 32px}
+footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="brand" href="index.html"><svg class="crown" viewBox="22 26 56 53" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M22 66V33l16 15 12-22 12 22 16-15v33z"/><rect x="22" y="71" width="56" height="8" rx="2"/></g></svg>Morning Crowns</a>
+<nav aria-label="Menu">
+<a href="privacy.html" aria-current="page">Prywatność</a>
+<a href="support.html">Pomoc</a>
+<a href="privacy-en.html" hreflang="en" lang="en">English</a>
+</nav>
+</header>
+<main>
+<h1>Polityka prywatności Morning Crowns</h1>
+<p>Wersja z 22 grudnia 2026 r. Obowiązuje od 22 grudnia 2026 r.</p>
+<p>Morning Crowns to codzienna łamigłówka logiczna na iPhone'a i Androida. Ta polityka opisuje, jakie dane przetwarza aplikacja, gdzie one trafiają i co możesz z nimi zrobić. Pierwsza wersja (0.1.0) ma anonimowe statystyki, opisane w sekcji o PostHog, i nie ma zakupów w aplikacji. To, co zmienia się w wersjach z zakupami (Premium), opisuje sekcja o RevenueCat.</p>
+<h2>W skrócie</h2>
+<ul>
+<li>Gra działa bez konta i bez internetu. Plansze powstają na Twoim telefonie.</li>
+<li>Postęp, seria i ustawienia zapisują się tylko w pamięci urządzenia.</li>
+<li>Nie mamy własnego serwera. Nie ma reklam ani śledzenia.</li>
+<li>Aplikacja wysyła anonimowe statystyki użycia i raporty błędów przez PostHog, na serwery w Unii Europejskiej: bez identyfikatora, bez adresu IP, bez danych o Tobie. Wyłączysz je w ustawieniach („Anonimowe statystyki”).</li>
+<li>Jeśli korzystasz z Game Center (iPhone) albo Google Play Games (Android), aplikacja wysyła tam Twój czas wygranej planszy dnia, żeby pokazać ranking. Tymi danymi zarządza Apple albo Google.</li>
+<li>Jeśli kupisz Premium albo napiwek (w wersjach, które mają zakupy), zakup sprawdza RevenueCat pod anonimowym identyfikatorem, bez Twojego imienia i adresu e-mail.</li>
+</ul>
+<h2>Kto odpowiada za dane</h2>
+<p>Administratorem danych jest Łukasz Kincel. Kontakt w sprawach prywatności: <a href="mailto:lukasz@kincel.pl">lukasz@kincel.pl</a>.</p>
+<h2>Dane zapisane w pamięci urządzenia</h2>
+<p>Aplikacja zapisuje na telefonie (w pamięci aplikacji, AsyncStorage) tylko to, czego potrzebuje do gry:</p>
+<ul>
+<li>stan rozpoczętych plansz dnia (<code>kk:game:…</code>): postawione korony i kropki, czas gry, liczbę pauz, czy była użyta podpowiedź, czy były włączone szare kropki albo podświetlanie błędów na żywo i czy rozpoczęcie planszy zostało już policzone w statystykach;</li>
+<li>zestaw plansz na dziś i jutro (<code>kk:dailyset:…</code>), żeby nie liczyć ich od nowa;</li>
+<li>serię dni i datę ostatniej wygranej (<code>kk:stats:v1</code>);</li>
+<li>ustawienia (<code>kk:prefs:v1</code>): znacznik (korona albo owoc), ręka, sposób sterowania, szare kropki, podświetlanie błędów, wibracje, motyw, anonimowe statystyki (włączone albo wyłączone) i to, czy samouczek został ukończony albo pominięty;</li>
+<li>najlepsze czasy wygranych bez podpowiedzi i z wyłączonym podświetlaniem błędów na żywo (<code>kk:gs-best:v1</code>) i ostatnio otwartą planszę (<code>kk:last-board:v1</code>), do ekranu rankingu;</li>
+<li>kolejkę wyników, których nie udało się jeszcze wysłać do rankingu, na przykład bez internetu (<code>kk:gs-queue:v1</code>). Wpis zawiera tylko dzień, numer planszy i czas. Znika po wysłaniu. Po końcu tego dnia (czas polski) nie jest już wysyłany i aplikacja go usuwa;</li>
+<li>w wersjach z zakupami: ostatni potwierdzony stan Premium (<code>kk:premium:v1</code>), opisany w sekcji o zakupach;</li>
+<li>w wersjach ze statystykami, tylko po awarii aplikacji: opis błędu, który ją zamknął (<code>kk:telemetry:pending-crash:v1</code>), do wysłania przy następnym uruchomieniu. Opisuje go sekcja o PostHog.</li>
+</ul>
+<p>Aplikacja wysyła tylko to, co opisują sekcje o rankingu, o PostHog i o RevenueCat. Reszty nie widzimy. Dane usuniesz, odinstalowując aplikację albo czyszcząc jej dane w ustawieniach systemu. Aplikacja jest na razie po angielsku; jej język wysyłany jest tylko jako część anonimowych statystyk.</p>
+<h2>Ranking: Game Center i Google Play Games</h2>
+<p>Ranking dnia działa przez usługę platformy: Game Center na iPhonie i Google Play Games na Androidzie. Aplikacja próbuje zalogować Cię po cichu przy starcie. Jeśli nie masz konta albo odmówisz logowania, grasz dalej bez rankingu.</p>
+<p>Gdy jesteś zalogowany, aplikacja:</p>
+<ul>
+<li>wysyła czas wygranej planszy dnia (w milisekundach) do tabeli wyników tej planszy. Wysyłane są tylko wygrane bez podpowiedzi i z wyłączonym podświetlaniem błędów na żywo. Wyniki plansz z generatora (Nielimitowane) nie są wysyłane;</li>
+<li>pobiera z tabeli najlepsze wyniki i Twoje miejsce, razem z nazwami graczy, i pokazuje je w aplikacji. Nie zapisuje ich na stałe.</li>
+</ul>
+<p>Do tabeli trafia wynik przypisany do Twojego konta Game Center albo Play Games. Twój pseudonim i wynik widzą inni gracze w tej tabeli. Aplikacja nie wysyła nic więcej: ani imienia, ani adresu e-mail, ani lokalizacji. Nie dostajemy też tych danych od platform.</p>
+<p>Same usługi platform zbierają też własne dane, na przykład w jakie gry grasz i kiedy, a biblioteka Google Play Games wysyła do Google dane diagnostyczne o swoim działaniu. Za te dane odpowiada Apple albo Google, nie my.</p>
+<p>Konto, pseudonim, widoczność profilu i zebrane przez platformę dane o grze to sprawa Apple albo Google. Obowiązują ich zasady:</p>
+<ul>
+<li>Apple: <a href="https://www.apple.com/legal/privacy/data/pl/game-center/">Game Center i prywatność</a>, <a href="https://www.apple.com/pl/legal/privacy/">Polityka prywatności Apple</a>;</li>
+<li>Google: <a href="https://policies.google.com/privacy?hl=pl">Polityka prywatności Google</a>, <a href="https://developer.android.com/games/pgs/data-collection">Play Games Services: jakie dane zbiera</a>.</li>
+</ul>
+<p>Tam też usuniesz konto i swoje wyniki: na iPhonie w ustawieniach Game Center albo na <a href="https://privacy.apple.com">privacy.apple.com</a>, na Androidzie w profilu Play Games albo na <a href="https://myaccount.google.com">myaccount.google.com</a>.</p>
+<p>Podstawą wysyłania wyniku jest wykonanie usługi, o którą prosisz, logując się do rankingu (art. 6 ust. 1 lit. b RODO).</p>
+<h2>Anonimowe statystyki i raporty błędów: PostHog</h2>
+<p>Ta sekcja dotyczy wersji, które mają w ustawieniach przełącznik „Anonimowe statystyki”. Wersje bez niego nie wysyłają statystyk ani raportów błędów: biblioteka PostHog (<code>posthog-react-native</code>) jest w aplikacji, ale nie jest uruchamiana.</p>
+<p>Żeby wiedzieć, ile gier się rozgrywa, które plansze sprawiają trudność i gdzie aplikacja się psuje, aplikacja wysyła krótkie, anonimowe zdarzenia do usługi PostHog (PostHog Inc.). Dane trafiają na serwery PostHog w Unii Europejskiej (PostHog Cloud EU). PostHog działa jako podmiot przetwarzający dane na nasze zlecenie (umowa powierzenia, DPA PostHog).</p>
+<p>Aplikacja wysyła tylko te zdarzenia:</p>
+<ul>
+<li><strong>uruchomienie aplikacji</strong>;</li>
+<li><strong>rozpoczęcie planszy</strong> (przy pierwszym ruchu na niej): tryb (plansza dnia albo z generatora), przy planszy dnia jej numer w dzisiejszym zestawie (od 1 do 10) i rozmiar planszy (od 5×5 do 9×9);</li>
+<li><strong>ukończenie planszy</strong>: tryb, numer planszy dnia i rozmiar, czas gry w przedziale (poniżej minuty, 1–2, 2–5, 5–10, 10–20 albo ponad 20 minut, nigdy dokładny czas), czy była użyta podpowiedź, czy pojawiły się szare kropki, czy było włączone podświetlanie błędów na żywo, liczba pauz w przedziale (0, 1, 2 lub więcej);</li>
+<li><strong>otwarcie ekranu Premium</strong>, <strong>zakup</strong> z rodzajem (plan roczny, na zawsze albo napiwek; bez ceny i bez danych zakupu) i <strong>przywrócenie zakupów</strong>;</li>
+<li><strong>raport błędu</strong>, gdy w kodzie aplikacji (JavaScript) wystąpi błąd: typ błędu, jego komunikat i ślad stosu, czyli miejsca w kodzie aplikacji, które do niego doprowadziły.</li>
+</ul>
+<p>Do każdego zdarzenia dołączone są: nazwa gry, wersja aplikacji, system (iOS albo Android) i jego główny numer wersji (na przykład 26), język interfejsu (na razie angielski), nazwa i wersja biblioteki PostHog oraz losowy numer bieżącego uruchomienia. Ten numer istnieje tylko w pamięci operacyjnej i przy każdym uruchomieniu jest nowy, więc nie da się po nim połączyć Twoich gier z różnych dni.</p>
+<p>Przy starcie z włączonymi statystykami biblioteka pobiera też ustawienia naszego projektu z <code>eu-assets.i.posthog.com</code>. To pobranie nie wysyła nic o Tobie, ale serwer widzi adres IP. Przy wyłączonych statystykach aplikacja nie łączy się z PostHog.</p>
+<p>Przy każdym połączeniu PostHog widzi adres IP, jak każdy serwer w internecie. Ustala z niego tylko kraj, a sam adres IP PostHog odrzuca i nie zapisuje (ustawienie „Discard client IP data” w naszym projekcie).</p>
+<p>Czego aplikacja nie wysyła: identyfikatora urządzenia, reklamowego ani konta, imienia, adresu e-mail, modelu ani nazwy telefonu, strefy czasowej, ustawień regionalnych, rozmiaru ekranu, układu planszy ani ruchów. Nie zapisuje na telefonie żadnego identyfikatora dla statystyk. PostHog nie tworzy profilu gracza, a aplikacja nie nagrywa ekranu ani dotknięć.</p>
+<p>Zdarzenia wychodzą w paczkach, gdy jest internet. Bez internetu gra działa tak samo, a zdarzenia z tego czasu mogą przepaść.</p>
+<p>Gdy błąd zamknie aplikację, jego opis (typ, komunikat i ślad stosu, bez żadnego identyfikatora) zostaje w pamięci urządzenia pod kluczem <code>kk:telemetry:pending-crash:v1</code>. Przy następnym uruchomieniu aplikacja go wysyła i usuwa. Jeśli statystyki są wyłączone, usuwa go bez wysyłania.</p>
+<p>Jak wyłączyć: Ustawienia → „Anonimowe statystyki” (w angielskiej aplikacji: Settings → „Anonymous statistics”). Po wyłączeniu aplikacja nie wysyła nic, także raportów błędów. Statystyki są domyślnie włączone, a Twój wybór zapisuje się w ustawieniach aplikacji na telefonie.</p>
+<p>Podstawą jest nasz prawnie uzasadniony interes: poprawianie gry i naprawianie błędów (art. 6 ust. 1 lit. f RODO). W każdej chwili możesz się sprzeciwić, wyłączając statystyki. Zdarzenia przechowujemy w PostHog najwyżej rok. Zasady PostHog: <a href="https://posthog.com/privacy">Polityka prywatności PostHog</a>.</p>
+<h2>Czego aplikacja nie robi</h2>
+<ul>
+<li>Nie wyświetla reklam i nie zawiera SDK reklamowych.</li>
+<li>Nie zbiera danych, po których można Cię rozpoznać. Statystyki i raporty błędów są anonimowe i wyłączasz je w ustawieniach.</li>
+<li>Nie śledzi Cię między aplikacjami i stronami. Nie używa identyfikatora reklamowego.</li>
+<li>Nie prosi o lokalizację, kontakty, zdjęcia, mikrofon ani aparat.</li>
+<li>Nie ma własnych kont ani własnego serwera.</li>
+</ul>
+<h2>Zakupy w aplikacji: RevenueCat</h2>
+<p>Ta sekcja dotyczy tylko wersji, w których można kupić Premium albo napiwek. W pierwszej wersji (0.1.0) zakupów nie ma: biblioteka RevenueCat (<code>react-native-purchases</code>) jest w aplikacji, ale nie jest uruchamiana, więc nie łączy się z internetem i niczego nie wysyła.</p>
+<p>Zakupy obsługuje App Store albo Google Play. Płacisz w sklepie, a sklep zna Twoje konto i sposób płatności. My tych danych nie dostajemy: nie widzimy Twojego imienia, adresu e-mail ani danych karty.</p>
+<p>Żeby sprawdzić, czy zakup jest prawdziwy i czy Premium jest aktywne, aplikacja korzysta z usługi RevenueCat (RevenueCat, Inc., USA). Nie mamy własnego serwera, więc to RevenueCat weryfikuje zakupy w sklepie w naszym imieniu. RevenueCat działa jako podmiot przetwarzający dane na nasze zlecenie (umowa powierzenia, DPA RevenueCat).</p>
+<p>Gdy zakupy są dostępne, aplikacja przy starcie łączy się z RevenueCat. RevenueCat dostaje:</p>
+<ul>
+<li><strong>anonimowy identyfikator</strong>, który biblioteka losuje przy pierwszym uruchomieniu i zapisuje w pamięci aplikacji. Nie jest powiązany z Twoim imieniem, adresem e-mail ani kontem Game Center czy Play Games. Aplikacja nie loguje Cię w RevenueCat i nie dopisuje do identyfikatora żadnych danych o Tobie;</li>
+<li><strong>historię zakupów w tej aplikacji</strong>: potwierdzenie zakupu ze sklepu (paragon App Store albo token zakupu Google Play), kupiony produkt, datę, cenę i walutę, termin odnowienia lub wygaśnięcia planu rocznego, informację o zwrocie;</li>
+<li><strong>dane techniczne potrzebne bibliotece</strong>: typ urządzenia, wersję systemu, wersję aplikacji i biblioteki, język oraz kraj i walutę sklepu, czas ostatniego użycia. Przy każdym połączeniu RevenueCat widzi też adres IP, jak każdy serwer w internecie.</li>
+</ul>
+<p>Po co: żeby potwierdzić zakup, włączyć Premium, przywrócić je po reinstalacji („Przywróć zakupy”) i wyłączyć po zwrocie albo końcu subskrypcji. RevenueCat pokazuje nam też w swoim panelu zestawienia sprzedaży: anonimowe identyfikatory, kraje, produkty, daty i kwoty. Nie używamy tych danych do reklam ani do śledzenia i nie łączymy ich ze statystykami z PostHog.</p>
+<p>Napiwek „Wesprzyj twórcę” przechodzi tą samą drogą. Po zakupie aplikacja tylko dziękuje i niczego o nim nie zapisuje.</p>
+<p>W pamięci urządzenia (AsyncStorage) aplikacja trzyma ostatni potwierdzony stan Premium pod kluczem <code>kk:premium:v1</code>: czy Premium jest aktywne, plan (roczny albo na zawsze), termin wygaśnięcia i datę sprawdzenia. Dzięki temu Premium działa bez internetu. Sama biblioteka RevenueCat zapisuje w pamięci aplikacji anonimowy identyfikator i ostatnią odpowiedź o zakupach. Te dane znikają razem z aplikacją.</p>
+<p>RevenueCat przechowuje dane na serwerach w USA (m.in. Amazon Web Services i Google Cloud). Przekazanie danych poza Europejski Obszar Gospodarczy opiera się na standardowych klauzulach umownych Komisji Europejskiej, które są częścią umowy powierzenia RevenueCat. Zasady RevenueCat: <a href="https://www.revenuecat.com/privacy-policy">Polityka prywatności RevenueCat</a>. Płatności w sklepach opisują <a href="https://www.apple.com/pl/legal/privacy/">Polityka prywatności Apple</a> i <a href="https://policies.google.com/privacy?hl=pl">Polityka prywatności Google</a>.</p>
+<p>Podstawą przetwarzania jest wykonanie umowy, którą zawierasz, kupując Premium albo napiwek (art. 6 ust. 1 lit. b RODO). Dane o zakupach trzymamy, dopóki są potrzebne do obsługi Premium i rozliczeń. Jeśli chcesz je usunąć z RevenueCat, napisz na <a href="mailto:lukasz@kincel.pl">lukasz@kincel.pl</a> i podaj numer zamówienia z paragonu (Apple albo Google), bo po samym anonimowym identyfikatorze nie wiemy, kim jesteś. Usunięcie danych nie cofa zakupu w sklepie: Premium wróci po „Przywróć zakupy”.</p>
+<h2>Dzieci</h2>
+<p>Gra nie jest kierowana do dzieci poniżej 13 lat. Nie zbieramy świadomie danych dzieci. Ranking działa przez konto Apple albo Google, a te platformy mają własne zasady dla kont dzieci.</p>
+<h2>Twoje prawa</h2>
+<p>Na podstawie RODO masz prawo do dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia oraz do sprzeciwu. Możesz też złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (<a href="https://uodo.gov.pl">uodo.gov.pl</a>).</p>
+<p>W praktyce: dane w telefonie masz w ręku (usuniesz je razem z aplikacją), wyniki w rankingu przechowuje Apple albo Google i tam je usuniesz, a dane o zakupach w RevenueCat usuniemy na Twoją prośbę. Statystyk w PostHog nie umiemy przypisać do konkretnej osoby, więc nie możemy ich wskazać ani usunąć na prośbę; możesz za to w każdej chwili je wyłączyć. Jeśli masz pytanie albo prośbę, napisz na <a href="mailto:lukasz@kincel.pl">lukasz@kincel.pl</a>. Odpowiemy w ciągu 30 dni.</p>
+<h2>Zmiany</h2>
+<p>Gdy zmieni się to, co aplikacja robi z danymi, zaktualizujemy tę stronę i datę na górze. Większe zmiany opiszemy też w informacjach o wersji w sklepie.</p>
+</main>
+<footer>© 2026 Łukasz Kincel</footer>
+</div>
+</body>
+</html>
