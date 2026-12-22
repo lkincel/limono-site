@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Polityka prywatności Morning Trail · Morning Trail</title>
+<link rel="alternate" hreflang="en" href="privacy-en.html">
+<style>
+:root{--bg:#F6F5F2;--surface:#FFFFFF;--surface2:#F0EEE8;--text:#1A1917;--muted:#6B6862;--accent:#F2B233;--onAccent:#1B1A17;--accentInk:#8F5600;--accentSoft:#FAEACC;--line:rgba(26,25,23,.09);color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#141412;--surface:#1E1D1B;--surface2:#2A2926;--text:#F2F1EE;--muted:#A3A09A;--accent:#F5C04A;--onAccent:#141412;--accentInk:#F5C04A;--accentSoft:#352C1B;--line:rgba(255,255,255,.09);}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 "Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:20px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:-.02em;color:var(--text);text-decoration:none;margin-right:auto}
+.mark{width:28px;height:28px}
+.mark .tile{fill:var(--accent)}
+.mark .z{fill:none;stroke:var(--onAccent);stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
+.mark .dot{fill:var(--onAccent)}
+.mark .ring{fill:var(--accent);stroke:var(--onAccent);stroke-width:5}
+nav{display:flex;gap:16px;font-weight:600}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover,nav a[aria-current]{color:var(--text)}
+main{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:8px 24px 24px;margin-bottom:24px}
+h1{font-size:30px;line-height:1.2;letter-spacing:-.02em;font-weight:800;margin:24px 0 12px}
+h2{font-size:21px;font-weight:800;margin:32px 0 8px}
+h3{font-size:17px;font-weight:700;margin:24px 0 4px}
+a{color:var(--accentInk)}
+code{background:var(--accentSoft);border-radius:6px;padding:1px 6px;font-size:.9em}
+ul,ol{padding-left:22px}
+li{margin:4px 0}
+footer{color:var(--muted);font-size:14px;padding:0 0 32px}
+footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="brand" href="index.html"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect width="100" height="100" rx="25" class="tile"/><path d="M27 32H73L27 68H73" class="z"/><circle cx="27" cy="32" r="11" class="dot"/><circle cx="73" cy="68" r="9" class="ring"/></svg>Morning Trail</a>
+<nav aria-label="Menu">
+<a href="privacy.html" aria-current="page">Prywatność</a>
+<a href="support.html">Pomoc</a>
+<a href="privacy-en.html" hreflang="en" lang="en">English</a>
+</nav>
+</header>
+<main>
+<h1>Polityka prywatności Morning Trail</h1>
+<p>Wersja z 22 grudnia 2026 r. Obowiązuje od 22 grudnia 2026 r.</p>
+<p>Morning Trail to codzienna łamigłówka ze ścieżką na iPhone'a i Androida. Ta polityka opisuje, jakie dane przetwarza aplikacja, gdzie one trafiają i co możesz z nimi zrobić.</p>
+<h2>W skrócie</h2>
+<ul>
+<li>Gra działa bez konta i bez internetu. Plansze są w paczce aplikacji i nie są pobierane z internetu.</li>
+<li>Postęp, seria i ustawienia zapisują się tylko w pamięci urządzenia.</li>
+<li>Nie mamy własnego serwera. Nie ma reklam ani śledzenia. W aplikacji nie ma zakupów.</li>
+<li>Aplikacja wysyła anonimowe statystyki użycia i raporty błędów przez PostHog, na serwery w Unii Europejskiej: bez identyfikatora, bez adresu IP, bez danych o Tobie. Wyłączysz je w ustawieniach („Anonimowe statystyki”).</li>
+<li>Jeśli korzystasz z Game Center (iPhone) albo Google Play Games (Android), aplikacja wysyła tam Twój czas wygranej planszy dnia, żeby pokazać ranking. Tymi danymi zarządza Apple albo Google.</li>
+</ul>
+<h2>Kto odpowiada za dane</h2>
+<p>Administratorem danych jest Łukasz Kincel. Kontakt w sprawach prywatności: <a href="mailto:lukasz@kincel.pl">lukasz@kincel.pl</a>.</p>
+<h2>Dane zapisane w pamięci urządzenia</h2>
+<p>Aplikacja zapisuje na telefonie (w pamięci aplikacji, AsyncStorage) tylko to, czego potrzebuje do gry:</p>
+<ul>
+<li>stan rozpoczętych plansz dnia (<code>zz:game:zz-v1:…</code>): narysowana ścieżka i historia ruchów, czas gry, liczba pauz, informacja, czy użyłeś podpowiedzi, czy plansza jest wygrana, czy jej wynik został już przekazany do rankingu i czy jej rozpoczęcie zostało już policzone w anonimowych statystykach;</li>
+<li>zestaw siedmiu plansz na dziś (<code>zz:dailyset:zz-v1:…</code>), wybranych spośród plansz zapakowanych w aplikację (zestawy z poprzednich dni aplikacja usuwa);</li>
+<li>wyniki gry (<code>zz:stats:v1</code>): serię dni, najdłuższą serię, datę ostatniej wygranej, liczbę wygranych plansz i najlepszy czas każdej z siedmiu plansz;</li>
+<li>ustawienia (<code>zz:prefs:v1</code>): motyw (jasny, ciemny albo systemowy), wibracje i anonimowe statystyki (włączone albo wyłączone) oraz informację, czy samouczek został już ukończony albo pominięty;</li>
+<li>kolejkę wyników, których nie udało się jeszcze wysłać do rankingu (<code>zz:lbqueue:v1</code>), na przykład bez internetu. Wpis zawiera tylko identyfikator tabeli wyników, czas, dzień i numer planszy. Znika po wysłaniu albo wtedy, gdy platforma trwale odrzuci wynik;</li>
+<li>tylko po awarii aplikacji: opis błędu, który ją zamknął (<code>zz:telemetry:pending-crash:v1</code>), do wysłania przy następnym uruchomieniu. Opisuje go sekcja o PostHog.</li>
+</ul>
+<p>Poza wynikami wysyłanymi do rankingu i tym opisem błędu te dane nie opuszczają telefonu. My ich nie widzimy. Usuniesz je, odinstalowując aplikację albo czyszcząc jej dane w ustawieniach systemu. Aplikacja jest na razie tylko po angielsku; język interfejsu jest wysyłany tylko jako część anonimowych statystyk. Czcionki są w paczce aplikacji i nie są pobierane z internetu.</p>
+<h2>Ranking: Game Center i Google Play Games</h2>
+<p>Ranking dnia działa przez usługę platformy: Game Center na iPhonie i Google Play Games na Androidzie. Każda z siedmiu plansz dnia ma własną tabelę wyników. Aplikacja próbuje zalogować Cię po cichu. Jeśli nie masz konta albo odmówisz logowania, grasz dalej bez rankingu. Okno logowania platformy pokazuje się tylko wtedy, gdy sam wybierzesz „Zaloguj się” na ekranie rankingu.</p>
+<p>Gdy jesteś zalogowany, aplikacja:</p>
+<ul>
+<li>wysyła czas wygranej planszy dnia (w milisekundach) do tabeli wyników tej planszy. Wysyłana jest tylko pierwsza wygrana danej planszy bez podpowiedzi;</li>
+<li>pobiera z tabeli najlepsze wyniki i Twoje miejsce, razem z nazwami graczy, i pokazuje je w aplikacji. Nie zapisuje ich na stałe.</li>
+</ul>
+<p>Do tabeli trafia wynik przypisany do Twojego konta Game Center albo Play Games. Twój pseudonim i wynik widzą inni gracze w tej tabeli. Aplikacja nie wysyła nic więcej: ani imienia, ani adresu e-mail, ani lokalizacji. Nie dostajemy też tych danych od platform.</p>
+<p>Same usługi platform zbierają też własne dane, na przykład w jakie gry grasz i kiedy, a biblioteka Google Play Games wysyła do Google dane diagnostyczne o swoim działaniu. Za te dane odpowiada Apple albo Google, nie my.</p>
+<p>Konto, pseudonim, widoczność profilu i zebrane przez platformę dane o grze to sprawa Apple albo Google. Obowiązują ich zasady:</p>
+<ul>
+<li>Apple: <a href="https://www.apple.com/legal/privacy/data/pl/game-center/">Game Center i prywatność</a>, <a href="https://www.apple.com/pl/legal/privacy/">Polityka prywatności Apple</a>;</li>
+<li>Google: <a href="https://policies.google.com/privacy?hl=pl">Polityka prywatności Google</a>, <a href="https://developer.android.com/games/pgs/data-collection">Play Games Services: jakie dane zbiera</a>.</li>
+</ul>
+<p>Tam też usuniesz konto i swoje wyniki: na iPhonie w ustawieniach Game Center albo na <a href="https://privacy.apple.com">privacy.apple.com</a>, na Androidzie w profilu Play Games albo na <a href="https://myaccount.google.com">myaccount.google.com</a>.</p>
+<p>Podstawą wysyłania wyniku jest wykonanie usługi, o którą prosisz, logując się do rankingu (art. 6 ust. 1 lit. b RODO).</p>
+<h2>Anonimowe statystyki i raporty błędów: PostHog</h2>
+<p>Żeby wiedzieć, ile plansz się rozgrywa, które sprawiają trudność i gdzie aplikacja się psuje, aplikacja wysyła krótkie, anonimowe zdarzenia do usługi PostHog (PostHog Inc.). Dane trafiają na serwery PostHog w Unii Europejskiej (PostHog Cloud EU). PostHog działa jako podmiot przetwarzający dane na nasze zlecenie (umowa powierzenia, DPA PostHog).</p>
+<p>Aplikacja wysyła tylko te zdarzenia:</p>
+<ul>
+<li><strong>uruchomienie aplikacji</strong>;</li>
+<li><strong>rozpoczęcie planszy</strong> (przy pierwszym ruchu na niej): tryb (zawsze plansza dnia), numer planszy w zestawie dnia (od 1 do 7) i rozmiar planszy (na przykład 6×6);</li>
+<li><strong>ukończenie planszy</strong>: tryb, numer i rozmiar planszy, czas gry w przedziale (poniżej minuty, 1–2, 2–5, 5–10, 10–20 albo ponad 20 minut, nigdy dokładny czas), czy była użyta podpowiedź, liczba pauz w przedziale (0, 1, 2 lub więcej);</li>
+<li><strong>raport błędu</strong>, gdy w kodzie aplikacji (JavaScript) wystąpi błąd: typ błędu, jego komunikat i ślad stosu, czyli miejsca w kodzie aplikacji, które do niego doprowadziły.</li>
+</ul>
+<p>Do każdego zdarzenia dołączone są: nazwa gry, wersja aplikacji, system (iOS albo Android) i jego główny numer wersji (na przykład 26), język interfejsu (na razie zawsze angielski), nazwa i wersja biblioteki PostHog oraz losowy numer bieżącego uruchomienia. Ten numer istnieje tylko w pamięci operacyjnej i przy każdym uruchomieniu jest nowy, więc nie da się po nim połączyć Twoich gier z różnych dni.</p>
+<p>Przy każdym połączeniu PostHog widzi adres IP, jak każdy serwer w internecie. Ustala z niego tylko kraj, a sam adres IP PostHog odrzuca i nie zapisuje (ustawienie „Discard client IP data” w naszym projekcie).</p>
+<p>Przy starcie z włączonymi statystykami biblioteka PostHog pobiera też ustawienia naszego projektu z <code>eu-assets.i.posthog.com</code>. To pobranie nie wysyła nic o Tobie, ale serwer widzi adres IP, jak przy każdym połączeniu. Przy wyłączonych statystykach aplikacja nie łączy się z PostHog.</p>
+<p>Czego aplikacja nie wysyła: identyfikatora urządzenia, reklamowego ani konta Game Center czy Play Games, imienia, adresu e-mail, modelu ani nazwy telefonu, strefy czasowej, ustawień regionalnych, rozmiaru ekranu, dnia, układu planszy, ścieżki ani ruchów. Nie zapisuje na telefonie żadnego identyfikatora dla statystyk. PostHog nie tworzy profilu gracza, a aplikacja nie nagrywa ekranu ani dotknięć.</p>
+<p>Zdarzenia wychodzą w paczkach, gdy jest internet. Bez internetu gra działa tak samo, a zdarzenia z tego czasu mogą przepaść.</p>
+<p>Gdy błąd zamknie aplikację, jego opis (typ, komunikat i ślad stosu, bez żadnego identyfikatora) zostaje w pamięci urządzenia pod kluczem <code>zz:telemetry:pending-crash:v1</code>. Przy następnym uruchomieniu aplikacja go wysyła i usuwa. Jeśli statystyki są wyłączone, usuwa go bez wysyłania.</p>
+<p>Jak wyłączyć: Ustawienia → „Anonimowe statystyki” (w aplikacji po angielsku: Settings → „Anonymous statistics”). Po wyłączeniu aplikacja nie wysyła nic, także raportów błędów. Statystyki są domyślnie włączone, a Twój wybór zapisuje się w ustawieniach aplikacji na telefonie.</p>
+<p>Podstawą jest nasz prawnie uzasadniony interes: poprawianie gry i naprawianie błędów (art. 6 ust. 1 lit. f RODO). W każdej chwili możesz się sprzeciwić, wyłączając statystyki. Zdarzenia przechowujemy w PostHog najwyżej rok. Zasady PostHog: <a href="https://posthog.com/privacy">Polityka prywatności PostHog</a>.</p>
+<h2>Czego aplikacja nie robi</h2>
+<ul>
+<li>Nie wyświetla reklam i nie zawiera SDK reklamowych.</li>
+<li>Nie zbiera danych, po których można Cię rozpoznać. Statystyki i raporty błędów są anonimowe i wyłączasz je w ustawieniach.</li>
+<li>Nie śledzi Cię między aplikacjami i stronami. Nie używa identyfikatora reklamowego.</li>
+<li>Nie prosi o lokalizację, kontakty, zdjęcia, mikrofon ani aparat.</li>
+<li>Nie sprzedaje niczego i nie ma zakupów w aplikacji.</li>
+<li>Nie ma własnych kont ani własnego serwera.</li>
+</ul>
+<h2>Dzieci</h2>
+<p>Gra nie jest kierowana do dzieci poniżej 13 lat. Nie zbieramy świadomie danych dzieci. Ranking działa przez konto Apple albo Google, a te platformy mają własne zasady dla kont dzieci.</p>
+<h2>Twoje prawa</h2>
+<p>Na podstawie RODO masz prawo do dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia oraz do sprzeciwu. Możesz też złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (<a href="https://uodo.gov.pl">uodo.gov.pl</a>).</p>
+<p>W praktyce: dane w telefonie masz w ręku (usuniesz je razem z aplikacją), a wyniki w rankingu przechowuje Apple albo Google i tam je usuniesz. Statystyk w PostHog nie umiemy przypisać do konkretnej osoby, więc nie możemy ich wskazać ani usunąć na prośbę; możesz za to w każdej chwili je wyłączyć. Jeśli masz pytanie albo prośbę, napisz na <a href="mailto:lukasz@kincel.pl">lukasz@kincel.pl</a>. Odpowiemy w ciągu 30 dni.</p>
+<h2>Zmiany</h2>
+<p>Gdy zmieni się to, co aplikacja robi z danymi, zaktualizujemy tę stronę i datę na górze. Większe zmiany opiszemy też w informacjach o wersji w sklepie.</p>
+</main>
+<footer>© 2026 Łukasz Kincel</footer>
+</div>
+</body>
+</html>
