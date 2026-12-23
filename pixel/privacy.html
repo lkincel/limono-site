@@ -63,6 +63,7 @@ footer a{color:var(--muted)}
 <li>serię dni, najdłuższą serię, datę ostatniej wygranej, liczbę wygranych i najlepsze czasy na każdej z sześciu plansz (<code>px:stats:v1</code>);</li>
 <li>ustawienia: motyw (jasny, ciemny albo systemowy), wibracje i anonimowe statystyki (włączone albo wyłączone) oraz informację, że samouczek został już obejrzany lub pominięty (<code>px:prefs:v1</code>);</li>
 <li>kolejkę wyników, których nie udało się jeszcze wysłać do rankingu, na przykład bez internetu (<code>px:lbqueue:v1</code>). Wpis zawiera tylko identyfikator tabeli, dzień, numer planszy i czas. Znika po wysłaniu albo gdy usługa odrzuci go na stałe. Aplikacja próbuje ponownie przy następnym uruchomieniu;</li>
+<li>tylko na Androidzie: informację, że ranking był już używany, więc aplikacja może logować Cię do Gier Google Play przy uruchomieniu (<code>px:lbactive:v1</code>);</li>
 <li>tylko po awarii aplikacji i przy włączonych statystykach: opis błędu, który ją zamknął (<code>px:telemetry:pending-crash:v1</code>), do wysłania przy następnym uruchomieniu. Opisuje go sekcja o PostHog.</li>
 </ul>
 <p>Te zapisy zostają na telefonie i nie mamy do nich dostępu. Wychodzi z nich tylko to, co opisują sekcje o rankingu i o PostHog: czas wygranej, anonimowe zdarzenia i opis błędu. Usuniesz je, odinstalowując aplikację albo (na Androidzie) czyszcząc jej dane w ustawieniach systemu. Aplikacja jest na razie tylko po angielsku; język wysyłany jest tylko jako część anonimowych statystyk.</p>

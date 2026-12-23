@@ -63,6 +63,7 @@ footer a{color:var(--muted)}
 <li>your streak, best streak, the date of your last win, your number of wins and your best time on each of the six boards (<code>px:stats:v1</code>);</li>
 <li>settings: theme (light, dark or system), vibration and anonymous statistics (on or off), and whether the tutorial was already finished or skipped (<code>px:prefs:v1</code>);</li>
 <li>a queue of scores that could not be sent to the leaderboard yet, for example while offline (<code>px:lbqueue:v1</code>). An entry holds only the leaderboard ID, the day, the board number and the time. It is removed once sent or when the service rejects it for good. The app tries again at the next launch;</li>
+<li>on Android only: a note that you have already used the leaderboard, so the app may sign you in to Google Play Games at launch (<code>px:lbactive:v1</code>);</li>
 <li>only after the app crashed with the statistics on: a description of the error that closed it (<code>px:telemetry:pending-crash:v1</code>), to be sent at the next start. The PostHog section describes it.</li>
 </ul>
 <p>These records stay on your phone and we cannot see them. Only what the leaderboard and PostHog sections describe leaves the phone: your winning time, anonymous events and the error description. You delete the records by uninstalling the app or (on Android) clearing its data in the system settings. The app is in English only for now; the language is sent only as part of the anonymous statistics.</p>
