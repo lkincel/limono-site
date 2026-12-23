@@ -12,6 +12,7 @@ Regulamin dotyczy tych darmowych aplikacji:
 - Morning Trail
 - Morning Pixel Logic
 - Pronounce Gym
+- Mówka
 
 ## Kto wydaje aplikacje
 
@@ -19,7 +20,7 @@ Aplikacje wydaje Łukasz Kincel („my”), kontakt: [lukasz@kincel.pl](mailto:l
 
 ## Co dostajesz
 
-- Gry dają codziennie nowe łamigłówki, a Pronounce Gym ćwiczenia angielskiej wymowy.
+- Gry dają codziennie nowe łamigłówki, Pronounce Gym ćwiczenia angielskiej wymowy, a Mówka ćwiczenia polskiej wymowy.
 - Korzystasz za darmo i bez zakładania konta u nas. W aplikacjach nie ma reklam ani zakupów.
 - Potrzebujesz telefonu z systemem w wersji podanej na stronie aplikacji w sklepie. Internet jest potrzebny do pobrania aplikacji i do rankingu.
 - Ranking w grach działa przez Game Center (Apple) albo Google Play Games i podlega też ich zasadom.
@@ -48,7 +49,7 @@ Jeśli jesteś konsumentem, masz wszystkie prawa, które dają Ci przepisy, tak�
 
 ## Prywatność
 
-Co dzieje się z danymi, opisuje polityka prywatności każdej aplikacji: [Morning Sudoku](sudoku/privacy.html), [Morning Crowns](crowns/privacy.html), [Morning Trail](trail/privacy.html), [Morning Pixel Logic](pixel/privacy.html), [Pronounce Gym](pronounce/privacy.html).
+Co dzieje się z danymi, opisuje polityka prywatności każdej aplikacji: [Morning Sudoku](sudoku/privacy.html), [Morning Crowns](crowns/privacy.html), [Morning Trail](trail/privacy.html), [Morning Pixel Logic](pixel/privacy.html), [Pronounce Gym](pronounce/privacy.html), [Mówka](mowka/privacy.html) (po angielsku).
 
 ## Zmiany regulaminu i prawo
 

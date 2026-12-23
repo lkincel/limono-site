@@ -12,6 +12,7 @@ These terms cover these free apps:
 - Morning Trail
 - Morning Pixel Logic
 - Pronounce Gym
+- Mówka
 
 The Polish version is the original; this is a translation.
 
@@ -21,7 +22,7 @@ The apps are published by Łukasz Kincel ("we"), contact: [lukasz@kincel.pl](mai
 
 ## What you get
 
-- The games give you new puzzles every day, and Pronounce Gym gives you English pronunciation practice.
+- The games give you new puzzles every day, Pronounce Gym gives you English pronunciation practice, and Mówka gives you Polish pronunciation practice.
 - You use them for free and without creating an account with us. The apps have no ads and no purchases.
 - You need a phone with the system version shown on the app's page in the store. You need the internet to download an app and for the leaderboards.
 - The leaderboards in the games run on Game Center (Apple) or Google Play Games, and their rules apply too.
@@ -50,7 +51,7 @@ If you are a consumer, you have all the rights the law gives you, also when an a
 
 ## Privacy
 
-Each app's privacy policy explains what happens with data: [Morning Sudoku](sudoku/privacy-en.html), [Morning Crowns](crowns/privacy-en.html), [Morning Trail](trail/privacy-en.html), [Morning Pixel Logic](pixel/privacy-en.html), [Pronounce Gym](pronounce/privacy.html).
+Each app's privacy policy explains what happens with data: [Morning Sudoku](sudoku/privacy-en.html), [Morning Crowns](crowns/privacy-en.html), [Morning Trail](trail/privacy-en.html), [Morning Pixel Logic](pixel/privacy-en.html), [Pronounce Gym](pronounce/privacy.html), [Mówka](mowka/privacy.html).
 
 ## Changes to these terms and the law
 
