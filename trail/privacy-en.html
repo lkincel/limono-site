@@ -68,6 +68,7 @@ footer a{color:var(--muted)}
 <li>boards of the last 7 days that you remove from the unfinished list (<code>zz:dismissed:v1</code>): only the day and the board number. The app deletes older entries;</li>
 <li>settings (<code>zz:prefs:v1</code>): theme (light, dark or system), vibration and anonymous statistics (on or off), and whether you have already finished or skipped the tutorial;</li>
 <li>a queue of scores that could not be sent to the leaderboard yet (<code>zz:lbqueue:v1</code>), for example while offline. An entry holds only the leaderboard identifier, the time, the day and the board number. It is removed once sent, or when the platform rejects the score for good;</li>
+<li>only on Android: a marker that the leaderboard has been used (<code>zz:lbactive:v1</code>). Until it is set, the app does not sign you in to Google Play Games;</li>
 <li>only after the app crashed: a description of the error that closed it (<code>zz:telemetry:pending-crash:v1</code>), to be sent at the next start. The PostHog section describes it.</li>
 </ul>
 <p>Apart from the scores sent to the leaderboard and that error description, this data never leaves your phone. We cannot see it. You delete it by uninstalling the app or clearing its data in the system settings. The app is only in English for now; the interface language is sent only as part of the anonymous statistics. The fonts are bundled with the app and are not downloaded.</p>

@@ -68,6 +68,7 @@ footer a{color:var(--muted)}
 <li>plansze z ostatnich 7 dni, które usuniesz z listy niedokończonych (<code>zz:dismissed:v1</code>): tylko dzień i numer planszy. Starsze wpisy aplikacja usuwa;</li>
 <li>ustawienia (<code>zz:prefs:v1</code>): motyw (jasny, ciemny albo systemowy), wibracje i anonimowe statystyki (włączone albo wyłączone) oraz informację, czy samouczek został już ukończony albo pominięty;</li>
 <li>kolejkę wyników, których nie udało się jeszcze wysłać do rankingu (<code>zz:lbqueue:v1</code>), na przykład bez internetu. Wpis zawiera tylko identyfikator tabeli wyników, czas, dzień i numer planszy. Znika po wysłaniu albo wtedy, gdy platforma trwale odrzuci wynik;</li>
+<li>tylko na Androidzie: znacznik, że ranking był już użyty (<code>zz:lbactive:v1</code>). Dopóki go nie ma, aplikacja nie loguje Cię do Google Play Games;</li>
 <li>tylko po awarii aplikacji: opis błędu, który ją zamknął (<code>zz:telemetry:pending-crash:v1</code>), do wysłania przy następnym uruchomieniu. Opisuje go sekcja o PostHog.</li>
 </ul>
 <p>Poza wynikami wysyłanymi do rankingu i tym opisem błędu te dane nie opuszczają telefonu. My ich nie widzimy. Usuniesz je, odinstalowując aplikację albo czyszcząc jej dane w ustawieniach systemu. Aplikacja jest na razie tylko po angielsku; język interfejsu jest wysyłany tylko jako część anonimowych statystyk. Czcionki są w paczce aplikacji i nie są pobierane z internetu.</p>

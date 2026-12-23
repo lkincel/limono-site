@@ -65,12 +65,13 @@ footer a{color:var(--muted)}
 <li>ustawienia (<code>kk:prefs:v1</code>): znacznik (korona albo owoc), ręka, sposób sterowania, szare kropki, podświetlanie błędów, wibracje, motyw, anonimowe statystyki (włączone albo wyłączone) i to, czy samouczek został ukończony albo pominięty;</li>
 <li>najlepsze czasy wygranych bez podpowiedzi i z wyłączonym podświetlaniem błędów na żywo (<code>kk:gs-best:v1</code>) i ostatnio otwartą planszę (<code>kk:last-board:v1</code>), do ekranu rankingu;</li>
 <li>kolejkę wyników, których nie udało się jeszcze wysłać do rankingu, na przykład bez internetu (<code>kk:gs-queue:v1</code>). Wpis zawiera tylko dzień, numer planszy i czas. Znika po wysłaniu. Po końcu tego dnia (czas polski) nie jest już wysyłany i aplikacja go usuwa;</li>
+<li>tylko na Androidzie: znacznik, że ranking został włączony (<code>kk:lbactive:v1</code>), opisany w sekcji o rankingu;</li>
 <li>w wersjach z zakupami: ostatni potwierdzony stan Premium (<code>kk:premium:v1</code>), opisany w sekcji o zakupach;</li>
 <li>w wersjach ze statystykami, tylko po awarii aplikacji: opis błędu, który ją zamknął (<code>kk:telemetry:pending-crash:v1</code>), do wysłania przy następnym uruchomieniu. Opisuje go sekcja o PostHog.</li>
 </ul>
 <p>Aplikacja wysyła tylko to, co opisują sekcje o rankingu, o PostHog i o RevenueCat. Reszty nie widzimy. Dane usuniesz, odinstalowując aplikację albo czyszcząc jej dane w ustawieniach systemu. Aplikacja jest na razie po angielsku; jej język wysyłany jest tylko jako część anonimowych statystyk.</p>
 <h2>Ranking: Game Center i Google Play Games</h2>
-<p>Ranking dnia działa przez usługę platformy: Game Center na iPhonie i Google Play Games na Androidzie. Aplikacja próbuje zalogować Cię po cichu przy starcie. Jeśli nie masz konta albo odmówisz logowania, grasz dalej bez rankingu.</p>
+<p>Ranking dnia działa przez usługę platformy: Game Center na iPhonie i Google Play Games na Androidzie. Na iPhonie aplikacja próbuje zalogować Cię po cichu przy starcie. Na Androidzie robi to dopiero po pierwszej wygranej, której czas trafia do rankingu, albo po wejściu w ranking, a potem przy każdym starcie. Jeśli nie masz konta albo odmówisz logowania, grasz dalej bez rankingu.</p>
 <p>Gdy jesteś zalogowany, aplikacja:</p>
 <ul>
 <li>wysyła czas wygranej planszy dnia (w milisekundach) do tabeli wyników tej planszy. Wysyłane są tylko wygrane bez podpowiedzi i z wyłączonym podświetlaniem błędów na żywo. Wyniki plansz z generatora (Nielimitowane) nie są wysyłane;</li>

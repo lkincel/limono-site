@@ -65,12 +65,13 @@ footer a{color:var(--muted)}
 <li>settings (<code>kk:prefs:v1</code>): marker (crown or fruit), hand, input mode, grey dots, mistake highlighting, haptics, theme, anonymous statistics (on or off), and whether you have finished or skipped the tutorial;</li>
 <li>your best times won without hints and with live mistake highlighting off (<code>kk:gs-best:v1</code>), and the board you opened last (<code>kk:last-board:v1</code>), for the leaderboard screen;</li>
 <li>a queue of scores that could not be sent to the leaderboard yet, for example while offline (<code>kk:gs-queue:v1</code>). An entry holds only the day, the board number and the time. It is removed once sent. After the end of that day (Polish time) it is no longer sent and the app deletes it;</li>
+<li>on Android only: a marker that the leaderboard was activated (<code>kk:lbactive:v1</code>), described in the leaderboard section;</li>
 <li>in versions with purchases: the last confirmed Pro state (<code>kk:premium:v1</code>), described in the purchases section;</li>
 <li>in versions with statistics, and only after the app crashed: a description of the error that closed it (<code>kk:telemetry:pending-crash:v1</code>), to be sent at the next start. The PostHog section describes it.</li>
 </ul>
 <p>The app sends out only what the leaderboard, PostHog and RevenueCat sections describe. We cannot see the rest. You delete the data by uninstalling the app or clearing its data in the system settings. The app is in English for now; its language is sent only as part of the anonymous statistics.</p>
 <h2>Leaderboard: Game Center and Google Play Games</h2>
-<p>The daily leaderboard runs on the platform's service: Game Center on iPhone and Google Play Games on Android. The app tries to sign you in silently at start. If you have no account or decline to sign in, you keep playing without the leaderboard.</p>
+<p>The daily leaderboard runs on the platform's service: Game Center on iPhone and Google Play Games on Android. On iPhone the app tries to sign you in silently at start. On Android it does so only after your first win whose time goes to the leaderboard, or when you open the leaderboard, and from then on at every start. If you have no account or decline to sign in, you keep playing without the leaderboard.</p>
 <p>While you are signed in, the app:</p>
 <ul>
 <li>sends your winning time on a daily board (in milliseconds) to that board's leaderboard. Only wins without hints and with &quot;Highlight mistakes live&quot; switched off are sent. Boards from the generator (Unlimited) are never sent;</li>
