@@ -70,6 +70,7 @@ The app sends only these events:
 | App opened | nothing more; once per launch |
 | Attempt scored | where you recorded it: Practice, Hard words or a practice session |
 | Attempt failed | the step that failed (microphone access, recording or scoring) and a fixed kind of error, for example "too quiet" or "microphone did not start" |
+| Daily limit reached | nothing more; once a day, with your 20th attempt. The app does not limit how much you practise |
 | Speech models failed (Android) | a fixed kind of problem (for example "download failed" or "not enough storage") and how Google Play delivered the models; no sizes, no file names |
 | Speech models prepared (Android) | nothing more; once, after the app copied the speech models Google Play delivered inside the app |
 | Error report | when an error happens in the app's code: the error type (for example TypeError) and the places in the app's code that led to it; never the error's message |
@@ -118,6 +119,7 @@ Mówka keeps these on your phone only:
 - your saved attempts (recordings, texts and scores). Texts and scores practised with earlier
   versions of the app (no audio) are kept with them;
 - your hard words and saved phrases;
+- how many attempts you made today;
 - how many scores you got and on which days you scored well, so that your phone asks you for a
   rating (App Store or Google Play) at a good moment, at most once every 120 days. Rating goes
   through Apple or Google; Mówka sends nothing.
